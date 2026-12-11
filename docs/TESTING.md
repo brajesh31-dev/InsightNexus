@@ -26,3 +26,7 @@ For live verification after deployment, use `python scripts/check_browser.py --l
 ## Performance benchmark
 
 Run `python scripts/benchmark.py` to measure seven repeated synthetic report generations, report size and peak Python-traced allocation. It checks byte-for-byte determinism, and logs median generation time, Python version and report SHA-256. It does not assert a timing threshold or measure browser rendering, native process RSS, production throughput or original datasets. CI results vary by runner. See exact candidate logs for measurements.
+
+## Automatic source archives
+
+The main-push Python 3.12 CI job downloads the public GitHub-generated ZIP and tar.gz for its exact checkout SHA using `python scripts/check_source_archives.py`. Both archives must match the complete tracked tree byte-for-byte, retain LICENSE and NOTICE.md, and contain no unexpected files or special entries. This complements the tracked path guard; it is not independent legal clearance. A network error or mismatch fails the gate. For a release, also inspect the tag-based archive contents before publication.
