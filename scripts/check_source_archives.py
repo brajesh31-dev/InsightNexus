@@ -46,7 +46,7 @@ def relative(name, root, directory=False):
 def check_file(path, data, expected, found):
     if path not in expected or path in found:
         raise ValueError("Unexpected or duplicate file: " + path)
-    digest = hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data, usedforsecurity=False).hexdigest()
+    digest = subprocess.check_output(["git", "hash-object", "--stdin"], cwd=ROOT, input=data).decode("ascii").strip()
     if digest != expected[path]:
         raise ValueError("Git blob mismatch: " + path)
     found.add(path)
