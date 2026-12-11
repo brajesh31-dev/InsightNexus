@@ -1,0 +1,24 @@
+# GitHub Pages deployment
+
+Planned URL: https://brajesh31-dev.github.io/InsightNexus/. Pages is not claimed live until the deployment and live browser check succeed.
+
+## Local preview
+
+From the repository root with Python 3.11+:
+
+```sh
+python scripts/build_site.py dist/InsightNexus
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open http://localhost:8000/InsightNexus/. Build into a fresh directory each time. No source archive, external API or real CSV is required.
+
+## Publication allowlist
+
+Exactly eight files: index.html, style.css, app.js, logo.svg, robots.txt, sitemap.xml, aggregates.json and build-info.json. The build never copies the repository root, notebooks, raw data, tests or original archive. The artifact includes only independently authored static files and deterministic synthetic aggregates.
+
+## Admin steps
+
+Open https://github.com/brajesh31-dev/InsightNexus/settings/pages and choose GitHub Actions as the source. Restrict the github-pages environment to main as appropriate. Open the **Publish synthetic dashboard** workflow, choose main, and run only when CI, CodeQL and security scan have succeeded on the exact SHA. The build job checks those statuses, tests the staged site, and uploads only the allowlist. Deployment has narrowly scoped Pages and OIDC permissions. The verify job checks the live project subpath and exact SHA. Do not mark deployment complete until all jobs pass. Set homepage only after live verification.
+
+No release or tag is created by the workflow. See [release gates](RELEASE_GATES.md).
