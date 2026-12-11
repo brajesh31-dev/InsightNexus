@@ -1,0 +1,24 @@
+# Testing
+
+Use Python 3.11 or 3.12. From the repository root:
+
+```sh
+python -m compileall -q insightnexus tests scripts
+python -m unittest discover -s tests -v
+python scripts/check_scope.py
+python scripts/check_docs.py
+```
+
+Core tests exercise strict calendar parsing, Celsius arithmetic, negative waiting time, Boolean attendance, exact raw sales totals, zero versus null, empty inputs, allowed labels, deterministic fixture counts and reconciliation. No original file is needed.
+
+In a dedicated test environment install Playwright and its Chromium test browser:
+
+```sh
+python -m pip install 'playwright>=1.65.3,<2'
+python -m playwright install chromium
+python scripts/check_browser.py
+```
+
+The browser test builds an isolated artifact under /InsightNexus/ and checks desktop 1440×900 and mobile 390×844 viewports. It validates exact source SHA and synthetic report equality, filters, units, gap counts, aggregate CSV values, keyboard focus, reduced motion, horizontal layout and unexpected outbound requests. Touch-enabled mobile emulation is not physical mobile hardware testing. No full accessibility certification or other browser engine coverage is claimed.
+
+For live verification after deployment, use `python scripts/check_browser.py --live --expected-sha FULL_SHA`. A local test is not a live deployment. Review the exact candidate Actions runs before publishing. See [deployment](DEPLOYMENT.md) and [release gates](RELEASE_GATES.md).
