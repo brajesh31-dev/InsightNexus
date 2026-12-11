@@ -50,12 +50,12 @@ Fictional generator -> validators -> domain aggregation
 
 ## Verification
 
-Run `python -m unittest discover -s tests -v`, `python scripts/check_scope.py`, and `python scripts/check_docs.py`. For Chromium tests, follow [testing](docs/TESTING.md). CI covers Python 3.11/3.12 and desktop/mobile emulation; CodeQL analyzes Python, JavaScript and Actions; security jobs scan reachable Git history and audit resolved test dependencies. Consult actual workflow results before claiming a pass. The dashboard has no third-party runtime library.
+Run `python -m unittest discover -s tests -v`, `python scripts/check_scope.py`, and `python scripts/check_docs.py`. For Chromium tests, follow [testing](docs/TESTING.md). CI covers Python 3.11/3.12 and desktop/mobile emulation; CodeQL analyzes Python, JavaScript and Actions; security jobs scan reachable Git history and audit resolved test dependencies. The initial implementation passed all three required workflows on [8597163](https://github.com/brajesh31-dev/InsightNexus/commit/8597163cf429ba5b1be4fa7189ec4c3c0a765f3a), including staged Chromium checks at 1440×900 and 390×844. Consult actual final-SHA workflow results for subsequent changes. Run `python scripts/benchmark.py` for synthetic report-generation measurements. The dashboard has no third-party runtime library.
 
-GitHub Pages is the intended hosting target, not yet a verified live deployment. The manual workflow checks exact-SHA CI, CodeQL and security results, deploys only the eight-file synthetic artifact and verifies the live SHA. See [deployment](docs/DEPLOYMENT.md) and [SEO](docs/SEO.md).
+GitHub Pages is the intended hosting target, not yet a verified live deployment. The manual workflow checks exact-SHA CI, CodeQL and security results, deploys only the eight-file synthetic artifact and verifies the live SHA. See [deployment](docs/DEPLOYMENT.md) and [SEO](docs/SEO.md). About and 15 topics have been applied; the homepage awaits live verification.
 
 ## Source rights and privacy
 
 The supplied archive, original notebooks, original CSVs, personal identifiers and real-data derivatives are not included. The original materials' provenance and redistribution rights remain unresolved. No claim of original archive authorship or redistribution license is made. The new implementation is independently developed, with original vector branding. No repository license or release has been published. See [source review](docs/SOURCE_REVIEW.md), [privacy](docs/PRIVACY.md) and [release gates](docs/RELEASE_GATES.md).
 
-[Contribution guide](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Draft preview notes](docs/RELEASE_NOTES.md) · [Contribution guide](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
