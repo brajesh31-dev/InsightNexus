@@ -16,7 +16,7 @@ def check():
         "insightnexus/__init__.py","insightnexus/quality.py","insightnexus/fixtures.py",
         "insightnexus/analytics.py","insightnexus/report.py",
         "tests/test_analytics.py","scripts/build_site.py","scripts/check_scope.py",
-        "scripts/check_browser.py","scripts/check_docs.py","scripts/check_sarif.py","scripts/benchmark.py",
+        "scripts/check_browser.py","scripts/check_docs.py","scripts/check_sarif.py","scripts/benchmark.py","scripts/check_source_archives.py",
         "docs/SOURCE_REVIEW.md","docs/METHODS.md","docs/ARCHITECTURE.md","docs/DEPLOYMENT.md",
         "docs/RELEASE_GATES.md","docs/RELEASE_NOTES.md","docs/SEO.md","docs/TESTING.md","docs/PRIVACY.md","docs/index.md",
         "assets/banner.svg",
