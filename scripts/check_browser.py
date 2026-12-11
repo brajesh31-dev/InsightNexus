@@ -35,6 +35,9 @@ def verify(browser,url,sha,width,height):
     assert context.request.get(url+"build-info.json",max_redirects=0).json()=={"commit":sha,"scope":"synthetic-only"}
     actual=context.request.get(url+"aggregates.json",max_redirects=0).json()
     assert actual==report()
+    for name in ("LICENSE","NOTICE.md"):
+        notice=context.request.get(url+name,max_redirects=0)
+        assert notice.ok and notice.text()==(Path(__file__).resolve().parents[1]/name).read_text(encoding="utf-8"), name
     assert page.title()=="InsightNexus — Synthetic Analytics Studio"
     page.keyboard.press("Tab");expect(page.locator(".skip")).to_be_focused()
     page.keyboard.press("Enter");expect(page.locator("#main")).to_be_focused()
@@ -69,7 +72,7 @@ def verify(browser,url,sha,width,height):
     assert not errors,errors
     assert not failed,failed
     context.close()
-    print(f"PASS browser {width}x{height}: exact SHA, synthetic aggregates, domain/group/year filters, units, gap counts, CSV, keyboard focus, reduced motion, no unexpected requests")
+    print(f"PASS browser {width}x{height}: exact SHA, synthetic aggregates, domain/group/year filters, units, gap counts, CSV, license and notices, keyboard focus, reduced motion, no unexpected requests")
 
 def checks(url,sha):
     with sync_playwright() as p:
