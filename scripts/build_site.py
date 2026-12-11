@@ -11,7 +11,8 @@ sys.path.insert(0,str(ROOT))
 from insightnexus.report import encode
 
 STATIC=("index.html","style.css","app.js","logo.svg","robots.txt","sitemap.xml")
-ALLOWLIST=set(STATIC)|{"aggregates.json","build-info.json"}
+NOTICES=("LICENSE","NOTICE.md")
+ALLOWLIST=set(STATIC)|set(NOTICES)|{"aggregates.json","build-info.json"}
 
 def build(output):
     output=Path(output)
@@ -20,6 +21,11 @@ def build(output):
         source=ROOT/"site"/name
         if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(ROOT):
             raise ValueError(f"Invalid source {name}")
+        shutil.copyfile(source,output/name)
+    for name in NOTICES:
+        source=ROOT/name
+        if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(ROOT):
+            raise ValueError(f"Invalid notice {name}")
         shutil.copyfile(source,output/name)
     (output/"aggregates.json").write_text(encode(),encoding="utf-8")
     sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
