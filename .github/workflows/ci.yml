@@ -1,0 +1,41 @@
+name: InsightNexus CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.11','3.12']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m compileall -q insightnexus tests scripts
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/check_scope.py
+      - run: python scripts/check_docs.py
+      - run: python scripts/build_site.py "$RUNNER_TEMP/insightnexus"
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'playwright>=1.65.3,<2'
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/check_browser.py
