@@ -26,6 +26,9 @@ jobs:
       - run: python scripts/check_scope.py
       - run: python scripts/check_docs.py
       - run: python scripts/benchmark.py
+      - name: Inspect exact GitHub-generated source archives
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.python == '3.12'
+        run: python scripts/check_source_archives.py
       - run: python scripts/build_site.py "$RUNNER_TEMP/insightnexus"
   browser:
     runs-on: ubuntu-latest
