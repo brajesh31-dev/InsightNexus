@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InsightNexus — Synthetic Analytics Studio</title>
+<meta name="description" content="Explore fictional climate, appointment attendance and retail analytics with explicit data quality, units and interactive charts.">
+<meta name="author" content="Brajesh Kumar"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://brajesh31-dev.github.io/InsightNexus/">
+<meta property="og:title" content="InsightNexus — Synthetic Analytics Studio"><meta property="og:description" content="Three fictional analytics domains. Transparent data quality and units."><meta property="og:url" content="https://brajesh31-dev.github.io/InsightNexus/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; media-src 'none'">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body><a class="skip" href="#main">Skip to analytics</a>
+<header><div class="identity"><img src="logo.svg" alt="" width="48" height="48"><div><span class="eyebrow">INSIGHT / NEXUS</span><h1>Data, in perspective.</h1></div></div><span class="tag">SYNTHETIC DATA ONLY</span></header>
+<main id="main" tabindex="-1"><section class="intro"><h2>Three domains. One transparent view.</h2><p>Explore seeded fictional monthly observations. No real patient, customer or climate records are used. These charts are illustrative, not forecasts or clinical advice.</p></section>
+<section class="controls" aria-label="Analytics filters"><label>Domain<select id="domain"><option value="climate">Climate</option><option value="attendance">Appointment attendance</option><option value="retail">Retail</option></select></label><label>Group<select id="group"></select></label><label>Year<select id="year"><option value="all">All years</option><option>2023</option><option>2024</option><option>2025</option></select></label><button id="export" disabled>Export aggregate CSV</button></section>
+<p id="status" role="status" aria-live="polite">Loading synthetic aggregates…</p>
+<div class="metrics"><article><span id="metric-label">Metric</span><strong id="metric">—</strong><small id="unit"></small></article><article><span>Valid observations in selection</span><strong id="count">—</strong></article><article><span>Missing months in selection</span><strong id="gaps">—</strong></article></div>
+<section class="panel"><h2 id="chart-title">Monthly series</h2><p id="chart-note"></p><div id="chart" role="img" aria-labelledby="chart-title chart-note"></div><details><summary>View exact values</summary><div class="table-wrap"><table><thead><tr><th scope="col">Month</th><th scope="col">Value</th><th scope="col">Observations</th></tr></thead><tbody id="values"></tbody></table></div></details></section>
+<section class="panel"><h2>Data quality — entire domain</h2><div class="quality"><div>Input <strong id="input">—</strong></div><div>Accepted <strong id="valid">—</strong></div><div>Excluded <strong id="excluded">—</strong></div></div><ul id="reasons"></ul><p>Malformed dates, missing values and invalid records are excluded; missing months remain gaps.</p></section>
+</main><footer><span>Maintained by Brajesh Kumar · Fictional fixtures · No analytics tracking</span><a href="https://github.com/brajesh31-dev/InsightNexus">Source and methods</a></footer></body></html>
