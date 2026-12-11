@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible issue using the fictional fixtures
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not upload original datasets, personal information, credentials or private logs. Use synthetic fixtures only.
+  - type: input
+    id: sha
+    attributes:
+      label: Commit SHA or deployed build-info commit
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and reproduction steps
+      description: Include Python and browser versions where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data boundary
+      options:
+        - label: My report contains only fictional test data and no secrets.
+          required: true
