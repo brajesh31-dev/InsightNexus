@@ -19,3 +19,13 @@ Use fictional categories, calendar date and nonnegative sales values with at mos
 Strict ISO YYYY-MM-DD date parsing; unknown labels, missing and nonfinite numbers, invalid attendance or negative waiting/sales are rejected. Each rejected row receives its first failing validation reason; accepted + excluded = input. No automatic deduplication or imputation; rows are fictional observations. Each group contains 36 explicit month slots. Domain-wide quality counts are distinct from the filtered observation count. Report schema 1 contains aggregate values and counts only. Monthly temperatures and rates are rounded to three decimals; the climate selection summary uses those rounded means. Retail uses two-decimal totals. Statistical confidence, causal effects and predictive models are not claimed.
 
 See [source boundaries](SOURCE_REVIEW.md), [testing](TESTING.md) and [privacy](PRIVACY.md).
+
+
+## Observed zero and decimal precision
+
+Retail input is checked against the original decimal value before any
+floating-point conversion can hide extra fractional digits. Sub-cent input
+and negative amounts are counted as exclusions. A reported zero is valid
+data, contributes to the observation count, and appears on a chart with a
+nonnegative sales axis. A month without observations remains a gap, with a
+blank value in CSV, rather than being treated as a zero-sale month.
