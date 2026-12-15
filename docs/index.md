@@ -34,3 +34,7 @@
 [MIT License](../LICENSE) · [Contributing](../CONTRIBUTING.md) · [Code of conduct](../CODE_OF_CONDUCT.md) · [Governance](../GOVERNANCE.md) · [Support](../SUPPORT.md) · [Security](../SECURITY.md) · [Changelog](../CHANGELOG.md) · [Roadmap](../ROADMAP.md)
 
 [Return to project overview](../README.md)
+
+## Reproduce a dashboard value
+
+[Verify a selection](VERIFY-A-SELECTION.md) with an exact attendance calculation, a climate gap, and the exported CSV.
