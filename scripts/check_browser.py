@@ -74,10 +74,41 @@ def verify(browser,url,sha,width,height):
     context.close()
     print(f"PASS browser {width}x{height}: exact SHA, synthetic aggregates, domain/group/year filters, units, gap counts, CSV, license and notices, keyboard focus, reduced motion, no unexpected requests")
 
-def checks(url,sha):
+def verify_zero_retail(browser,url):
+    # This test uses loopback only: never replace the live site's report.
+    context=browser.new_context(viewport={"width":390,"height":844})
+    page=context.new_page()
+    fixture=report()
+    for point in fixture["domains"]["retail"]["groups"][0]["points"]:
+        if point["value"] is not None:
+            point["value"]=0
+    origin=urlsplit(url)
+    def route(r):
+        target=urlsplit(r.request.url)
+        if (target.scheme,target.netloc)!=(origin.scheme,origin.netloc):
+            r.abort()
+        elif r.request.url==url+"aggregates.json":
+            r.fulfill(json=fixture)
+        else:
+            r.continue_()
+    page.route("**/*",route)
+    try:
+        assert page.goto(url).ok
+        expect(page.locator("#status")).to_contain_text("synthetic data only")
+        page.locator("#domain").select_option("retail")
+        expect(page.locator("#metric")).to_have_text("0")
+        labels=page.locator("#chart svg text").all_text_contents()
+        assert labels and not any(label.startswith("-") for label in labels),labels
+    finally:
+        context.close()
+    print("PASS zero-only retail chart: observed zero retained, no negative sales axis")
+
+
+def checks(url,sha,zero_fixture=False):
     with sync_playwright() as p:
         browser=p.chromium.launch()
         for w,h in [(1440,900),(390,844)]:verify(browser,url,sha,w,h)
+        if zero_fixture:verify_zero_retail(browser,url)
         browser.close()
 
 if __name__=="__main__":
@@ -93,5 +124,5 @@ if __name__=="__main__":
             sha=build(Path(tmp)/"InsightNexus")
             server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=tmp))
             Thread(target=server.serve_forever,daemon=True).start()
-            try:checks(f"http://127.0.0.1:{server.server_port}/InsightNexus/",sha)
+            try:checks(f"http://127.0.0.1:{server.server_port}/InsightNexus/",sha,zero_fixture=True)
             finally:server.shutdown()
