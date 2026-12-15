@@ -30,3 +30,12 @@ Run `python scripts/benchmark.py` to measure seven repeated synthetic report gen
 ## Automatic source archives
 
 The main-push Python 3.12 CI job downloads the public GitHub-generated ZIP and tar.gz for its exact checkout SHA using `python scripts/check_source_archives.py`. Both archives must match the complete tracked tree byte-for-byte, retain LICENSE and NOTICE.md, and contain no unexpected files or special entries. This complements the tracked path guard; it is not independent legal clearance. A network error or mismatch fails the gate. For a release, also inspect the tag-based archive contents before publication.
+
+
+## Zero-only retail validation
+
+The unit regression distinguishes a valid zero, a missing month, a value
+with precision beyond hundredths, and a tiny negative value supplied as
+text. Staged Chromium serves a separate synthetic report with only observed
+zeros in one retail series and verifies the chart has no negative sales
+ticks. That fixture is loopback-only and never replaces the live report.
