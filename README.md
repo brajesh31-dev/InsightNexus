@@ -21,6 +21,16 @@ Maintained by **Brajesh Kumar**
 
 ---
 
+## 🧭 Contents
+
+1. [Overview](#overview) and [project at a glance](#project-at-a-glance)
+2. [Analytics workspace](#analytics-workspace) and [data validation](#data-validation-and-analytical-integrity)
+3. [Engineering architecture](#engineering-architecture)
+4. [Quick start](#quick-start) and [worked selection walkthrough](docs/VERIFY-A-SELECTION.md)
+5. [Performance](#measured-performance) and [testing and security](#testing-and-security)
+6. [GitHub Pages](#github-pages) and [repository map](#repository-map)
+7. [Documentation hub](#documentation-hub), [roadmap](#roadmap-and-release-status), and [license](#license-attribution-and-community)
+
 ## Overview
 
 InsightNexus combines three independent descriptive analytics pipelines with an interactive browser workspace. It is designed to make units, observation counts, missing data and validation decisions visible rather than hiding them behind attractive charts.
@@ -55,7 +65,7 @@ The application is deliberately synthetic-only. Its independently generated fict
 - Responsive desktop/mobile layout, skip link, keyboard focus and reduced-motion support.
 - Local-only data fetching from the static publication artifact; no external chart runtime.
 
-See the [user guide](docs/USER_GUIDE.md) for interaction details and [limitations](docs/LIMITATIONS.md) for features not implemented or verified.
+Follow the [worked selection walkthrough](docs/VERIFY-A-SELECTION.md) to reproduce a pooled attendance rate and inspect a deliberately missing month. See the [user guide](docs/USER_GUIDE.md) for interaction details and [limitations](docs/LIMITATIONS.md) for features not implemented or verified.
 
 ## Data validation and analytical integrity
 
