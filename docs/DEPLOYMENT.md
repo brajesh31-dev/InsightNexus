@@ -1,6 +1,6 @@
 # GitHub Pages deployment
 
-Intended URL: https://brajesh31-dev.github.io/InsightNexus/. Pages is not claimed live until the deployment and live browser check succeed.
+The [existing synthetic Pages dashboard](https://brajesh31-dev.github.io/InsightNexus/) passed live browser verification in [deployment 48832817598](https://github.com/brajesh31-dev/InsightNexus/actions/runs/48832817598) on `445b5b0009024040aa03c9a39bb4699240c291cb` (v0.1.0). Source maintenance does not by itself change the deployed commit or authorize a new distribution. Check `build-info.json` before claiming a newer revision is live.
 
 ## Local preview
 
