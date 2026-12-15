@@ -60,9 +60,10 @@ def retail(rows):
         try:
             d=date_in_period(r.get("date"))
             group=label(r.get("category"),"category",CATEGORIES)
-            sale=number(r.get("sales"),"sales")
-            if sale<0:raise ValueError("negative_sales")
-            amount=Decimal(str(sale))
+            raw_sale=r.get("sales")
+            number(raw_sale,"sales")
+            amount=Decimal(str(raw_sale))
+            if amount<0:raise ValueError("negative_sales")
             if amount != amount.quantize(Decimal(".01"),rounding=ROUND_HALF_UP):
                 raise ValueError("sales_precision")
         except (ValueError,ArithmeticError) as e:
