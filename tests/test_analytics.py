@@ -37,6 +37,14 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(out["unit"],"sales units")
         self.assertEqual(out["quality"]["excluded"],3)
 
+    def test_retail_precision_uses_original_text(self):
+        rows=[{"date":"2023-01-01","category":"Books","sales":value}
+              for value in ["0.01","0.0100000000000000000001","-1e-350"]]
+        out=retail(rows)
+        point=out["groups"][0]["points"][0]
+        self.assertEqual((point["value"],point["n"]),(.01,1))
+        self.assertEqual(out["quality"]["reasons"],{"negative_sales":1,"sales_precision":1})
+
     def test_zero_vs_missing(self):
         out=retail([{"date":"2023-01-01","category":"Books","sales":0}])
         self.assertEqual(out["groups"][0]["points"][0]["value"],0)
