@@ -9,7 +9,7 @@ function chart(points,unit){
   const values=points.filter(p=>p.value!==null).map(p=>p.value);
   if(!values.length){svg.append(elem("text",{x:360,y:150,fill:"#b5c5da","text-anchor":"middle"},"No observations"));$("chart").replaceChildren(svg);return;}
   let lo=Math.min(...values),hi=Math.max(...values);
-  if(unit==="%"){lo=0;hi=100;}else if(unit==="sales units"){lo=0;}
+  if(unit==="%"){lo=0;hi=100;}else if(unit==="sales units"){lo=0;if(hi===0)hi=1;}
   if(hi===lo){hi+=1;lo-=1;}
   const x=i=>62+i*630/Math.max(1,points.length-1),y=v=>250-(v-lo)*220/(hi-lo);
   for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;svg.append(elem("line",{x1:62,x2:692,y1:y(v),y2:y(v),stroke:"#35465f"}),elem("text",{x:54,y:y(v)+4,fill:"#b5c5da","font-size":11,"text-anchor":"end"},format(v)));}
